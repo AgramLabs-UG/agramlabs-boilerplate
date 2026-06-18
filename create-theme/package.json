@@ -1,0 +1,43 @@
+{
+	"name": "create-agramlabs-theme",
+	"version": "0.1.0",
+	"description": "Scaffold a new WordPress block theme from the Agramlabs boilerplate: copy, rebrand, install, and build in one command.",
+	"type": "module",
+	"bin": {
+		"create-agramlabs-theme": "bin/index.js"
+	},
+	"files": [
+		"bin",
+		"template"
+	],
+	"engines": {
+		"node": ">=18"
+	},
+	"scripts": {
+		"prepack": "node scripts/sync-template.mjs",
+		"sync": "node scripts/sync-template.mjs"
+	},
+	"keywords": [
+		"wordpress",
+		"theme",
+		"block-theme",
+		"gutenberg",
+		"boilerplate",
+		"scaffold",
+		"generator"
+	],
+	"license": "GPL-2.0-or-later",
+	"author": "Agramlabs (https://agramlabs.com/)",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/AgramLabs-UG/agramlabs-boilerplate.git",
+		"directory": "create-theme"
+	},
+	"bugs": {
+		"url": "https://github.com/AgramLabs-UG/agramlabs-boilerplate/issues"
+	},
+	"homepage": "https://github.com/AgramLabs-UG/agramlabs-boilerplate#readme",
+	"publishConfig": {
+		"access": "public"
+	}
+}

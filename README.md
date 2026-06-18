@@ -11,7 +11,20 @@ The theme is block-first. `theme.json`, block templates, template parts, and pat
 - Node 20+ for asset development
 - npm 10+
 
-## Installation
+## Quick start (scaffold a new theme)
+
+Create a rebranded copy of this boilerplate in `wp-content/themes` with one command:
+
+```bash
+cd wp-content/themes
+npx create-agramlabs-theme my-theme
+```
+
+It copies the boilerplate, rebrands the prefix/text domain/`style.css` header,
+runs `npm install`, and builds the assets. See [`create-theme/`](create-theme/) for
+flags (`--name`, `--slug`, `--yes`, `--no-install`, …) and how the generator is published.
+
+## Manual installation
 
 1. Place `agramlabs` in `wp-content/themes`.
 2. Activate **Agramlabs Boilerplate** in WordPress admin.

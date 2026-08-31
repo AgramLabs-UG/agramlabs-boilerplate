@@ -1,0 +1,4 @@
+# Generated at pack time from the parent theme by scripts/sync-template.mjs
+template/
+node_modules/
+*.tgz

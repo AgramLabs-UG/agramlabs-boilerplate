@@ -1,16 +1,31 @@
+/* Refined header shell and navigation treatment. */
 .site-header {
-	border-bottom: 1px solid var(--ags-color-border);
-	background: var(--ags-color-base);
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	border-bottom: 1px solid rgb(15 23 42 / 6%);
+	background: rgb(248 251 255 / 88%);
+	backdrop-filter: blur(16px);
 }
 
 .site-header__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
 	gap: var(--ags-space-sm);
-	padding-block: var(--ags-space-sm);
+	padding-block: 1rem;
 }
 
 .site-header__brand {
-	gap: 0.75rem;
+	display: flex;
+	gap: 0.875rem;
 	align-items: center;
+}
+
+.site-header__brand .wp-block-site-logo img {
+	border-radius: 50%;
+	box-shadow: var(--ags-shadow-card);
 }
 
 .site-header__brand .wp-block-site-title {
@@ -21,10 +36,65 @@
 }
 
 .site-header__brand .wp-block-site-title a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
 	color: var(--ags-color-contrast);
 	text-decoration: none;
 }
 
+.site-header__actions {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
 .site-header__nav {
 	gap: var(--ags-space-sm);
+}
+
+.site-header__cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.7rem 1rem;
+	border: 1px solid var(--ags-color-border);
+	border-radius: var(--ags-radius-pill);
+	background: var(--ags-color-base);
+	color: var(--ags-color-contrast);
+	font-weight: 700;
+	text-decoration: none;
+	box-shadow: var(--ags-shadow-card);
+}
+
+.site-header__cta:hover {
+	border-color: var(--ags-color-primary);
+	color: var(--ags-color-primary);
+}
+
+.drawer-toggle {
+	display: inline-flex;
+	gap: 0.5rem;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.75rem;
+	padding: 0.625rem 0.9rem;
+	border: 1px solid var(--ags-color-border);
+	border-radius: var(--ags-radius-pill);
+	background: var(--ags-color-base);
+	color: var(--ags-color-contrast);
+	font-weight: 800;
+	cursor: pointer;
+	box-shadow: var(--ags-shadow-card);
+}
+
+.drawer-toggle:hover {
+	border-color: var(--ags-color-primary);
+	color: var(--ags-color-primary);
+}
+
+body:not(.has-desktop-drawer) .drawer-toggle {
+	@media (width >= 992px) {
+		display: none;
+	}
 }

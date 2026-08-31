@@ -1,24 +1,72 @@
+/* Shared, block-friendly defaults for Gutenberg content. */
 .is-style-section {
 	padding-block: var(--ags-space-lg);
 }
 
 .is-style-check-list {
-	padding-inline-start: 1.25rem;
+	padding-inline-start: 1.5rem;
 }
 
 .is-style-check-list li {
 	margin-block-start: 0.5rem;
 }
 
+.wp-block-columns {
+	gap: var(--ags-space-md);
+}
+
+.wp-block-cover {
+	overflow: hidden;
+	border-radius: var(--ags-radius-lg);
+	box-shadow: var(--ags-shadow-card);
+}
+
+.wp-block-image img {
+	border-radius: var(--ags-radius-md);
+	box-shadow: var(--ags-shadow-card);
+}
+
+.wp-block-quote {
+	padding: 1.25rem 1.5rem;
+	border-left: 4px solid var(--ags-color-primary);
+	border-radius: 0 var(--ags-radius-md) var(--ags-radius-md) 0;
+	background: var(--ags-color-surface);
+}
+
+.wp-block-table table {
+	width: 100%;
+	border-collapse: collapse;
+	border: 1px solid var(--ags-color-border);
+	border-radius: var(--ags-radius-md);
+	overflow: hidden;
+}
+
+.wp-block-table th,
+.wp-block-table td {
+	padding: 0.875rem 1rem;
+	border-bottom: 1px solid var(--ags-color-border);
+	text-align: left;
+}
+
+.wp-block-table th {
+	background: var(--ags-color-surface-strong);
+	font-weight: 800;
+}
+
 .wp-block-search__inside-wrapper {
-	gap: 0.5rem;
+	gap: 0.75rem;
 }
 
 .wp-block-search__input {
-	min-height: 2.75rem;
-	border: 1px solid var(--ags-color-border);
-	border-radius: var(--ags-radius-sm);
+	min-height: 3rem;
 	padding: 0.625rem 0.875rem;
+	border: 1px solid var(--ags-color-border);
+	border-radius: var(--ags-radius-pill);
+}
+
+.wp-block-search__button,
+.wp-block-search__button:hover {
+	border-radius: var(--ags-radius-pill);
 }
 
 .wp-block-post-terms,

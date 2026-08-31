@@ -4,6 +4,7 @@
 .gitignore
 docs/
 node_modules/
+create-theme/
 src/
 scripts/
 .cache/

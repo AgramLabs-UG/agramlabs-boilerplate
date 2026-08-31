@@ -1,14 +1,32 @@
+/* Global reset and broader base styling for the theme. */
 *,
 *::before,
 *::after {
 	box-sizing: border-box;
 }
 
+html {
+	scroll-behavior: smooth;
+	font-size: 16px;
+}
+
 body {
+	min-height: 100vh;
 	margin: 0;
-	background: var(--ags-color-base);
+	background:
+		radial-gradient(circle at top left, rgb(37 99 235 / 9%), transparent 28%),
+		var(--ags-color-base);
 	color: var(--ags-color-contrast);
 	font-family: var(--ags-font-sans);
+	line-height: 1.7;
+	text-rendering: optimizelegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+	background: rgb(37 99 235 / 16%);
+	color: var(--ags-color-contrast);
 }
 
 img,
@@ -19,8 +37,52 @@ video {
 	height: auto;
 }
 
+figure {
+	margin: 0;
+}
+
+p,
+ul,
+ol,
+blockquote,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 0 0 1rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--ags-font-display);
+	font-weight: 750;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+h1 {
+	font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+}
+
+h2 {
+	font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+}
+
+h3 {
+	font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+}
+
 a {
+	color: inherit;
+	text-decoration-thickness: 0.08em;
 	text-underline-offset: 0.18em;
+	transition: color var(--ags-transition), text-decoration-color var(--ags-transition);
 }
 
 a:hover {
@@ -32,4 +94,9 @@ input,
 select,
 textarea {
 	font: inherit;
+}
+
+ul,
+ol {
+	padding-left: 1.25rem;
 }

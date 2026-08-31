@@ -1,20 +1,31 @@
+/* Shared token definitions for the boilerplate visual system. */
 :root {
-	--ags-color-base: #fff;
-	--ags-color-surface: #f5f7fa;
-	--ags-color-contrast: #111827;
-	--ags-color-muted: #5f6b7a;
-	--ags-color-border: #d8dee8;
-	--ags-color-primary: #1fc69d;
-	--ags-color-primary-hover: #159778;
-	--ags-color-secondary: #155eef;
-	--ags-shadow-soft: 0 18px 48px rgb(17 24 39 / 10%);
-	--ags-radius-sm: 0.375rem;
-	--ags-radius-md: 0.5rem;
-	--ags-radius-lg: 0.75rem;
+	--ags-color-base: #f8fbff;
+	--ags-color-surface: #eef4ff;
+	--ags-color-surface-strong: #e5eefc;
+	--ags-color-contrast: #0f172a;
+	--ags-color-muted: #5b6475;
+	--ags-color-border: #d8e2f2;
+	--ags-color-primary: #2563eb;
+	--ags-color-primary-hover: #1749b2;
+	--ags-color-secondary: #14b8a6;
+	--ags-color-accent: #0f766e;
+	--ags-shadow-soft: 0 20px 50px rgb(15 23 42 / 10%);
+	--ags-shadow-card: 0 14px 36px rgb(15 23 42 / 8%);
+	--ags-shadow-elevated: 0 30px 75px rgb(15 23 42 / 16%);
+	--ags-radius-sm: 0.5rem;
+	--ags-radius-md: 0.75rem;
+	--ags-radius-lg: 1rem;
+	--ags-radius-pill: 999px;
+	--ags-space-2xs: 0.5rem;
 	--ags-space-xs: 0.75rem;
 	--ags-space-sm: 1rem;
 	--ags-space-md: clamp(1.25rem, 2vw, 2rem);
 	--ags-space-lg: clamp(2rem, 4vw, 4rem);
 	--ags-space-xl: clamp(3rem, 6vw, 6rem);
-	--ags-font-sans: system-ui, sans-serif;
+	--ags-space-2xl: clamp(4rem, 7vw, 6rem);
+	--ags-font-sans: "Inter", "Segoe UI", roboto, system-ui, -apple-system, blinkmacsystemfont, sans-serif;
+	--ags-font-display: "Inter", "Segoe UI", roboto, system-ui, sans-serif;
+	--ags-transition: 180ms ease;
+	--ags-container: min(1120px, calc(100% - 2rem));
 }

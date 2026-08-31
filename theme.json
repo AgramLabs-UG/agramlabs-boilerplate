@@ -13,13 +13,13 @@
 			"defaultGradients": false,
 			"defaultPalette": false,
 			"palette": [
-				{ "slug": "base", "name": "Base", "color": "#ffffff" },
-				{ "slug": "surface", "name": "Surface", "color": "#f5f7fa" },
-				{ "slug": "contrast", "name": "Contrast", "color": "#111827" },
-				{ "slug": "muted", "name": "Muted", "color": "#5f6b7a" },
-				{ "slug": "border", "name": "Border", "color": "#d8dee8" },
-				{ "slug": "primary", "name": "Primary", "color": "#155eef" },
-				{ "slug": "secondary", "name": "Secondary", "color": "#13a886" }
+				{ "slug": "base", "name": "Base", "color": "#f8fbff" },
+				{ "slug": "surface", "name": "Surface", "color": "#eef4ff" },
+				{ "slug": "contrast", "name": "Contrast", "color": "#0f172a" },
+				{ "slug": "muted", "name": "Muted", "color": "#5b6475" },
+				{ "slug": "border", "name": "Border", "color": "#d8e2f2" },
+				{ "slug": "primary", "name": "Primary", "color": "#2563eb" },
+				{ "slug": "secondary", "name": "Secondary", "color": "#14b8a6" }
 			]
 		},
 		"spacing": {
@@ -72,7 +72,7 @@
 		},
 		"elements": {
 			"button": {
-				"border": { "radius": "0.375rem" },
+				"border": { "radius": "999px" },
 				"color": {
 					"background": "var:preset|color|primary",
 					"text": "var:preset|color|base"
@@ -102,7 +102,7 @@
 		},
 		"blocks": {
 			"core/button": {
-				"border": { "radius": "0.375rem" }
+				"border": { "radius": "999px" }
 			},
 			"core/group": {
 				"spacing": {

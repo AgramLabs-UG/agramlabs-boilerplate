@@ -1,33 +1,4 @@
-.drawer-toggle {
-	display: inline-flex;
-	gap: 0.5rem;
-	align-items: center;
-	justify-content: center;
-	min-height: 2.5rem;
-	padding: 0.625rem 0.875rem;
-	border: 1px solid var(--ags-color-border);
-	border-radius: var(--ags-radius-sm);
-	background: var(--ags-color-base);
-	color: var(--ags-color-contrast);
-	font-weight: 800;
-	cursor: pointer;
-}
-
-.drawer-toggle:hover {
-	border-color: var(--ags-color-primary);
-	color: var(--ags-color-primary);
-}
-
-.drawer-toggle__icon {
-	font-size: 1.125rem;
-}
-
-body:not(.has-desktop-drawer) .drawer-toggle {
-	@media (width >= 992px) {
-		display: none;
-	}
-}
-
+/* Refined drawer interaction and mobile navigation treatments. */
 .site-drawer {
 	position: fixed;
 	inset: 0;
@@ -44,7 +15,7 @@ body:not(.has-desktop-drawer) .drawer-toggle {
 .site-drawer__overlay {
 	position: absolute;
 	inset: 0;
-	background: rgb(17 24 39 / 48%);
+	background: rgb(15 23 42 / 48%);
 	opacity: 0;
 	transition: opacity 220ms ease;
 }
@@ -63,8 +34,8 @@ body:not(.has-desktop-drawer) .drawer-toggle {
 	width: min(28rem, 92vw);
 	height: 100%;
 	padding: var(--ags-space-md);
-	background: var(--ags-color-base);
-	box-shadow: var(--ags-shadow-soft);
+	background: linear-gradient(180deg, var(--ags-color-base), var(--ags-color-surface));
+	box-shadow: var(--ags-shadow-elevated);
 	transform: translateX(100%);
 	transition: transform 260ms ease;
 }
@@ -81,10 +52,19 @@ body:not(.has-desktop-drawer) .drawer-toggle {
 	width: 2.5rem;
 	height: 2.5rem;
 	border: 1px solid var(--ags-color-border);
-	border-radius: var(--ags-radius-sm);
+	border-radius: var(--ags-radius-pill);
 	background: var(--ags-color-base);
 	color: var(--ags-color-contrast);
 	cursor: pointer;
+}
+
+.site-drawer__panel .site-header__brand {
+	padding-bottom: 0.25rem;
+}
+
+.site-drawer__panel .menu--drawer .menu__list {
+	gap: 0.85rem;
+	padding-top: 0.5rem;
 }
 
 .has-open-drawer {

@@ -1,0 +1,79 @@
+/* Refined drawer interaction and mobile navigation treatments. */
+.site-drawer {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	pointer-events: none;
+	visibility: hidden;
+}
+
+.site-drawer[aria-hidden="false"] {
+	pointer-events: auto;
+	visibility: visible;
+}
+
+.site-drawer__overlay {
+	position: absolute;
+	inset: 0;
+	background: rgb(15 23 42 / 48%);
+	opacity: 0;
+	transition: opacity 220ms ease;
+}
+
+.site-drawer[aria-hidden="false"] .site-drawer__overlay {
+	opacity: 1;
+}
+
+.site-drawer__panel {
+	position: absolute;
+	top: 0;
+	right: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--ags-space-md);
+	width: min(28rem, 92vw);
+	height: 100%;
+	padding: var(--ags-space-md);
+	background: linear-gradient(180deg, var(--ags-color-base), var(--ags-color-surface));
+	box-shadow: var(--ags-shadow-elevated);
+	transform: translateX(100%);
+	transition: transform 260ms ease;
+}
+
+.site-drawer[aria-hidden="false"] .site-drawer__panel {
+	transform: translateX(0);
+}
+
+.site-drawer__close {
+	align-self: flex-end;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border: 1px solid var(--ags-color-border);
+	border-radius: var(--ags-radius-pill);
+	background: var(--ags-color-base);
+	color: var(--ags-color-contrast);
+	cursor: pointer;
+}
+
+.site-drawer__panel .site-header__brand {
+	padding-bottom: 0.25rem;
+}
+
+.site-drawer__panel .menu--drawer .menu__list {
+	gap: 0.85rem;
+	padding-top: 0.5rem;
+}
+
+.has-open-drawer {
+	overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.site-drawer__overlay,
+	.site-drawer__panel {
+		transition: none;
+	}
+}

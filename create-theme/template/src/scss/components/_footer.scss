@@ -1,0 +1,35 @@
+/* Polished footer treatment with clear hierarchy. */
+.site-footer {
+	margin-top: var(--ags-space-2xl);
+	border-top: 1px solid rgb(15 23 42 / 6%);
+	background: linear-gradient(180deg, rgb(248 251 255 / 70%), rgb(238 244 255 / 95%));
+}
+
+.site-footer__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--ags-space-sm);
+	padding-block: var(--ags-space-lg);
+}
+
+.site-footer__meta {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+}
+
+.site-footer__credit {
+	margin: 0;
+	color: var(--ags-color-muted);
+	font-size: 0.95rem;
+}
+
+.site-footer__nav {
+	font-size: 0.95rem;
+}
+
+.site-footer__nav .menu__list {
+	gap: 1rem;
+}

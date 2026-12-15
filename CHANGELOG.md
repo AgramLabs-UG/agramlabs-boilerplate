@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 - 2026-12-15
+
+Fixes new themes made with `create-agramlabs-theme` 0.2.0, which could not build their styles.
+
+### Fixed
+
+- Themes made with `create-agramlabs-theme` 0.2.0 were missing the grid stylesheet, so `npm run build` failed and the theme had no working CSS. If you made a theme with 0.2.0, create it again with 0.2.1.
+
 ## 0.2.0 - 2026-12-15
 
 The theme now supports PHP 8.5 and WordPress 7.2, and requires at least PHP 8.3 and WordPress 7.0. The FAQ, slider, testimonials, card grid and contact blocks now show their starter content on the live site as soon as they are inserted.

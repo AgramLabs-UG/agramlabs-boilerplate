@@ -1,6 +1,6 @@
 {
 	"name": "create-agramlabs-theme",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "Scaffold a new WordPress block theme from the Agramlabs boilerplate: copy, rebrand, install, and build in one command.",
 	"type": "module",
 	"bin": {

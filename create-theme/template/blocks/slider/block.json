@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/block.json",
+	"apiVersion": 3,
+	"name": "agramlabs/slider",
+	"title": "Swiper Slider",
+	"category": "design",
+	"icon": "slides",
+	"description": "Editable Swiper-powered slide list.",
+	"textdomain": "agramlabs",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Featured slides"
+		},
+		"slides": {
+			"type": "array",
+			"default": [
+				{ "title": "First slide", "text": "Add a concise message for this slide.", "imageUrl": "", "imageAlt": "" },
+				{ "title": "Second slide", "text": "Use this for services, testimonials, or featured content.", "imageUrl": "", "imageAlt": "" }
+			]
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "agramlabs-editor-blocks"
+}

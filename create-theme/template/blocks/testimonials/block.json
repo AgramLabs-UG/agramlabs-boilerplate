@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/block.json",
+	"apiVersion": 3,
+	"name": "agramlabs/testimonials",
+	"title": "Testimonials",
+	"category": "design",
+	"icon": "format-quote",
+	"description": "Structured testimonial grid.",
+	"textdomain": "agramlabs",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "What clients say"
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{ "quote": "A practical foundation that keeps projects moving.", "name": "Client Name", "meta": "Company / Role" },
+				{ "quote": "Clean structure and simple editing controls.", "name": "Client Name", "meta": "Company / Role" }
+			]
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "agramlabs-editor-blocks"
+}

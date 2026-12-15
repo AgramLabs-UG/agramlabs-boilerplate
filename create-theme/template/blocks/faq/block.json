@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/block.json",
+	"apiVersion": 3,
+	"name": "agramlabs/faq",
+	"title": "FAQ Accordion",
+	"category": "design",
+	"icon": "editor-help",
+	"description": "Structured editable FAQ accordion.",
+	"textdomain": "agramlabs",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Frequently asked questions"
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{ "question": "What can editors change?", "answer": "Editors can update each question and answer from the block sidebar." },
+				{ "question": "Why is this a custom block?", "answer": "FAQ content benefits from a controlled repeatable structure." }
+			]
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "agramlabs-editor-blocks"
+}

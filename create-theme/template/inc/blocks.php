@@ -45,17 +45,12 @@ if ( ! function_exists( 'agramlabs_register_blocks' ) ) :
 			'contact-section' => 'agramlabs_render_contact_section_block',
 		);
 
+		// Attributes, defaults, supports and the editor script live in blocks/<name>/block.json,
+		// so server-side rendering sees the same defaults as the editor.
 		foreach ( $blocks as $name => $render_callback ) {
 			register_block_type(
-				"agramlabs/{$name}",
-				array(
-					'api_version'     => 3,
-					'editor_script'   => 'agramlabs-editor-blocks',
-					'render_callback' => $render_callback,
-					'supports'        => array(
-						'align' => array( 'wide', 'full' ),
-					),
-				)
+				get_theme_file_path( "blocks/{$name}" ),
+				array( 'render_callback' => $render_callback )
 			);
 		}
 	}

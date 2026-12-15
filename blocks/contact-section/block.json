@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/block.json",
+	"apiVersion": 3,
+	"name": "agramlabs/contact-section",
+	"title": "Contact Section",
+	"category": "design",
+	"icon": "email",
+	"description": "Editable contact details with a form shortcode slot.",
+	"textdomain": "agramlabs",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Start a conversation"
+		},
+		"text": {
+			"type": "string",
+			"default": "Add contact copy and connect this section to the preferred form plugin."
+		},
+		"email": {
+			"type": "string",
+			"default": "hello@example.com"
+		},
+		"phone": {
+			"type": "string",
+			"default": "+1 555 0100"
+		},
+		"formShortcode": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "agramlabs-editor-blocks"
+}

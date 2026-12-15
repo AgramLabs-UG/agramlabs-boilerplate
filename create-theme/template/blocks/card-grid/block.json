@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/block.json",
+	"apiVersion": 3,
+	"name": "agramlabs/card-grid",
+	"title": "Card Grid",
+	"category": "design",
+	"icon": "grid-view",
+	"description": "Controlled reusable card grid.",
+	"textdomain": "agramlabs",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Reusable card grid"
+		},
+		"cards": {
+			"type": "array",
+			"default": [
+				{ "icon": "01", "title": "Card title", "text": "Short supporting copy for this card.", "url": "" },
+				{ "icon": "02", "title": "Card title", "text": "Short supporting copy for this card.", "url": "" }
+			]
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "agramlabs-editor-blocks"
+}

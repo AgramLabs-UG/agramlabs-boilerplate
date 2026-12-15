@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Keep in step with "Requires PHP" in style.css and testVersion in phpcs.xml.dist.
+        php: ['8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-interaction --no-progress
+      - name: PHP syntax
+        run: composer lint:php
+      - name: PHP compatibility (8.3-8.5)
+        run: composer compat
+
+  assets:
+    name: Build and lint assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run lint:css
+      - run: npm run lint:js
+      - name: No !important in theme styles
+        run: |
+          if grep -rIn '!important' src/scss assets/css theme.json; then
+            echo '::error::!important found in theme styles.'
+            exit 1
+          fi
+      - name: No jQuery in theme code
+        run: |
+          if grep -rInE "jQuery[.(]|['\"]jquery['\"]" src/js assets/js inc ./*.php woocommerce; then
+            echo '::error::jQuery usage found in theme code.'
+            exit 1
+          fi

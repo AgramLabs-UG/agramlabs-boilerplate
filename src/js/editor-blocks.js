@@ -1,3 +1,5 @@
+// Block metadata (title, icon, attributes and defaults) lives in blocks/<name>/block.json
+// and reaches the editor through the server-side registration in inc/blocks.php.
 const { __ } = window.wp.i18n;
 const { registerBlockType } = window.wp.blocks;
 const { InspectorControls, RichText, useBlockProps } = window.wp.blockEditor;
@@ -48,7 +50,7 @@ const editableList = ({ items, labels, fields, onChange, addItem }) => el(
 
 const sectionEdit = ({ attributes, setAttributes, config }) => {
 	const blockProps = useBlockProps({ className: `ags-editor-block ags-editor-block--${config.slug}` });
-	const items = attributes[config.listKey] || config.defaultItems;
+	const items = attributes[config.listKey] || [];
 
 	return el(
 		'section',
@@ -85,20 +87,6 @@ const sectionEdit = ({ attributes, setAttributes, config }) => {
 };
 
 registerBlockType('agramlabs/faq', {
-	title: __('FAQ Accordion', 'agramlabs'),
-	description: __('Structured editable FAQ accordion.', 'agramlabs'),
-	category: 'design',
-	icon: 'editor-help',
-	attributes: {
-		heading: { type: 'string', default: 'Frequently asked questions' },
-		items: {
-			type: 'array',
-			default: [
-				{ question: 'What can editors change?', answer: 'Editors can update each question and answer from the block sidebar.' },
-				{ question: 'Why is this a custom block?', answer: 'FAQ content benefits from a controlled repeatable structure.' }
-			]
-		}
-	},
 	edit: (props) => sectionEdit({
 		...props,
 		config: {
@@ -111,7 +99,6 @@ registerBlockType('agramlabs/faq', {
 				{ key: 'answer', label: __('Answer', 'agramlabs'), type: 'textarea' }
 			],
 			addItem: { question: '', answer: '' },
-			defaultItems: [],
 			previewTitle: 'question',
 			previewText: 'answer'
 		}
@@ -120,20 +107,6 @@ registerBlockType('agramlabs/faq', {
 });
 
 registerBlockType('agramlabs/slider', {
-	title: __('Swiper Slider', 'agramlabs'),
-	description: __('Editable Swiper-powered slide list.', 'agramlabs'),
-	category: 'design',
-	icon: 'slides',
-	attributes: {
-		heading: { type: 'string', default: 'Featured slides' },
-		slides: {
-			type: 'array',
-			default: [
-				{ title: 'First slide', text: 'Add a concise message for this slide.', imageUrl: '', imageAlt: '' },
-				{ title: 'Second slide', text: 'Use this for services, testimonials, or featured content.', imageUrl: '', imageAlt: '' }
-			]
-		}
-	},
 	edit: (props) => sectionEdit({
 		...props,
 		config: {
@@ -148,7 +121,6 @@ registerBlockType('agramlabs/slider', {
 				{ key: 'imageAlt', label: __('Image alt text', 'agramlabs') }
 			],
 			addItem: { title: '', text: '', imageUrl: '', imageAlt: '' },
-			defaultItems: [],
 			previewTitle: 'title',
 			previewText: 'text'
 		}
@@ -157,20 +129,6 @@ registerBlockType('agramlabs/slider', {
 });
 
 registerBlockType('agramlabs/testimonials', {
-	title: __('Testimonials', 'agramlabs'),
-	description: __('Structured testimonial grid.', 'agramlabs'),
-	category: 'design',
-	icon: 'format-quote',
-	attributes: {
-		heading: { type: 'string', default: 'What clients say' },
-		items: {
-			type: 'array',
-			default: [
-				{ quote: 'A practical foundation that keeps projects moving.', name: 'Client Name', meta: 'Company / Role' },
-				{ quote: 'Clean structure and simple editing controls.', name: 'Client Name', meta: 'Company / Role' }
-			]
-		}
-	},
 	edit: (props) => sectionEdit({
 		...props,
 		config: {
@@ -184,7 +142,6 @@ registerBlockType('agramlabs/testimonials', {
 				{ key: 'meta', label: __('Role / company', 'agramlabs') }
 			],
 			addItem: { quote: '', name: '', meta: '' },
-			defaultItems: [],
 			previewTitle: 'name',
 			previewText: 'quote'
 		}
@@ -193,20 +150,6 @@ registerBlockType('agramlabs/testimonials', {
 });
 
 registerBlockType('agramlabs/card-grid', {
-	title: __('Card Grid', 'agramlabs'),
-	description: __('Controlled reusable card grid.', 'agramlabs'),
-	category: 'design',
-	icon: 'grid-view',
-	attributes: {
-		heading: { type: 'string', default: 'Reusable card grid' },
-		cards: {
-			type: 'array',
-			default: [
-				{ icon: '01', title: 'Card title', text: 'Short supporting copy for this card.', url: '' },
-				{ icon: '02', title: 'Card title', text: 'Short supporting copy for this card.', url: '' }
-			]
-		}
-	},
 	edit: (props) => sectionEdit({
 		...props,
 		config: {
@@ -221,7 +164,6 @@ registerBlockType('agramlabs/card-grid', {
 				{ key: 'url', label: __('URL', 'agramlabs') }
 			],
 			addItem: { icon: '', title: '', text: '', url: '' },
-			defaultItems: [],
 			previewTitle: 'title',
 			previewText: 'text'
 		}
@@ -230,17 +172,6 @@ registerBlockType('agramlabs/card-grid', {
 });
 
 registerBlockType('agramlabs/contact-section', {
-	title: __('Contact Section', 'agramlabs'),
-	description: __('Editable contact details with a form shortcode slot.', 'agramlabs'),
-	category: 'design',
-	icon: 'email',
-	attributes: {
-		heading: { type: 'string', default: 'Start a conversation' },
-		text: { type: 'string', default: 'Add contact copy and connect this section to the preferred form plugin.' },
-		email: { type: 'string', default: 'hello@example.com' },
-		phone: { type: 'string', default: '+1 555 0100' },
-		formShortcode: { type: 'string', default: '' }
-	},
 	edit: ({ attributes, setAttributes }) => {
 		const blockProps = useBlockProps({ className: 'ags-editor-block ags-editor-block--contact' });
 

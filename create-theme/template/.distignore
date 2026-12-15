@@ -23,3 +23,7 @@ postcss.config.cjs
 vite.config.js
 eslint.config.js
 stylelint.config.cjs
+vendor/
+composer.json
+composer.lock
+phpcs.xml.dist

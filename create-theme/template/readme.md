@@ -6,9 +6,9 @@ The theme is block-first. `theme.json`, block templates, template parts, and pat
 
 ## Requirements
 
-- WordPress 6.5+
-- PHP 8.1+
-- Node 20+ for asset development
+- WordPress 7.0+ (tested up to 7.2)
+- PHP 8.3+
+- Node 22.13+ for asset development
 - npm 10+
 
 ## Quick start (scaffold a new theme)

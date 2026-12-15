@@ -71,6 +71,10 @@ if ( ! function_exists( 'agramlabs_sanitize_select' ) ) :
 		$control = $setting->manager->get_control( $setting->id );
 		$choices = $control ? $control->choices : array();
 
+		if ( ! is_string( $value ) && ! is_int( $value ) ) {
+			return (string) $setting->default;
+		}
+
 		return array_key_exists( $value, $choices ) ? (string) $value : (string) $setting->default;
 	}
 endif;

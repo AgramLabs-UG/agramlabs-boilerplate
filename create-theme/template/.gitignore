@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+vendor/
 
 # Package manager noise
 npm-debug.log*

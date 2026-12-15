@@ -156,6 +156,9 @@ const applyReplacements = (root, tokens) => {
 const rewriteStyleCss = (root, t) => {
 	const file = join(root, 'style.css');
 	if (!existsSync(file)) return;
+	const source = readFileSync(file, 'utf8');
+	// Carry the boilerplate's version requirements over so they never drift from style.css.
+	const keep = (field, fallback) => source.match(new RegExp(`^${field}:\\s*(.+)$`, 'm'))?.[1].trim() || fallback;
 	const header =
 `/*
 Theme Name: ${t.name}
@@ -163,9 +166,9 @@ Theme URI: ${t.themeUri}
 Author: ${t.author}
 Author URI: ${t.authorUri}
 Description: ${t.description}
-Requires at least: 6.5
-Tested up to: 6.7
-Requires PHP: 8.1
+Requires at least: ${keep('Requires at least', '7.0')}
+Tested up to: ${keep('Tested up to', '7.2')}
+Requires PHP: ${keep('Requires PHP', '8.3')}
 Version: 0.1.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -173,7 +176,7 @@ Text Domain: ${t.slug}
 Tags: block-theme, full-site-editing, custom-colors, custom-menu, editor-style, wide-blocks
 */
 `;
-	const body = readFileSync(file, 'utf8').replace(/^\/\*[\s\S]*?\*\/\s*/, '');
+	const body = source.replace(/^\/\*[\s\S]*?\*\/\s*/, '');
 	writeFileSync(file, header + body);
 };
 

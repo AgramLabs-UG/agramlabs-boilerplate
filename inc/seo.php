@@ -48,7 +48,7 @@ if ( ! function_exists( 'agramlabs_meta_description' ) ) :
 			$description = wp_strip_all_tags( get_the_archive_description() );
 		}
 
-		$description = wp_trim_words( trim( preg_replace( '/\s+/', ' ', $description ) ), 28, '' );
+		$description = wp_trim_words( trim( preg_replace( '/\s+/', ' ', $description ) ?? $description ), 28, '' );
 
 		if ( '' === $description ) {
 			return;

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 - 2026-12-15
 
 The theme now supports PHP 8.5 and WordPress 7.2, and requires at least PHP 8.3 and WordPress 7.0. The FAQ, slider, testimonials, card grid and contact blocks now show their starter content on the live site as soon as they are inserted.
 
@@ -14,12 +14,12 @@ The theme now supports PHP 8.5 and WordPress 7.2, and requires at least PHP 8.3 
 - Requires WordPress 7.0 or newer and PHP 8.3 or newer. Tested up to WordPress 7.2.
 - Asset development now needs Node 22.13 or newer.
 - Updated the build tools (Vite 8, ESLint 10, Swiper 14 and others) to current versions.
-- New themes made with `create-agramlabs-theme` take their version requirements from the boilerplate.
 
 ### Fixed
 
 - Custom blocks that were inserted but not edited rendered empty on the live site.
 - Theme settings no longer throw an error when a setting receives an unexpected value.
+- Themes made with `create-agramlabs-theme` listed outdated WordPress and PHP requirements in `style.css`.
 
 ## 1.0.0 - Planned
 

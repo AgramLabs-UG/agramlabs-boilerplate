@@ -55,3 +55,26 @@ jobs:
             echo '::error::jQuery usage found in theme code.'
             exit 1
           fi
+
+  scaffolder:
+    name: Scaffold a theme from the packed npm package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      # Test the real tarball: npm leaves out files that the local folder still has.
+      - name: Pack and install the scaffolder
+        run: |
+          npm pack ./create-theme --pack-destination "$RUNNER_TEMP"
+          npm install --prefix "$RUNNER_TEMP/cli" "$RUNNER_TEMP"/create-agramlabs-theme-*.tgz
+      - name: Scaffold and build a theme
+        working-directory: ${{ runner.temp }}
+        run: |
+          ./cli/node_modules/.bin/create-agramlabs-theme ci-theme --yes --slug ci_theme --no-git --no-install
+          cd ci-theme
+          npm install
+          npm run build
+          npm run lint:css
+          npm run lint:js
